@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetXpert: Network Diagnostic &amp; Troubleshooting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+
+    <aside class="side">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="3.2" fill="currentColor"/>
+          <path d="M11 20a9 9 0 0 1 9-9M29 20a9 9 0 0 1-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M5 20A15 15 0 0 1 20 5M35 20A15 15 0 0 1 20 35" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <div>
+          <div class="brand-name">NetXpert</div>
+          <div class="brand-sub">Network diagnostic &amp; troubleshooting</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Diagnostic tools">
+        <button class="nav-btn is-active" data-target="dns">
+          <span class="nav-title">DNS lookup</span>
+          <span class="nav-desc">Domain to IP address</span>
+        </button>
+        <button class="nav-btn" data-target="ping">
+          <span class="nav-title">Ping test</span>
+          <span class="nav-desc">Is a host reachable?</span>
+        </button>
+        <button class="nav-btn" data-target="subnet">
+          <span class="nav-title">Subnet calculator</span>
+          <span class="nav-desc">IPv4 network details</span>
+        </button>
+        <button class="nav-btn" data-target="help">
+          <span class="nav-title">Troubleshooting</span>
+          <span class="nav-desc">Suggestions and history</span>
+          <span class="badge" id="help-badge" hidden>0</span>
+        </button>
+      </nav>
+
+      <p class="side-foot">University of Engineering and Technology, Lahore<br>Computer Networks project</p>
+    </aside>
+
+    <main class="main">
+
+      <!-- Module 1 -->
+      <section class="panel is-active" id="dns" aria-labelledby="dns-h">
+        <header class="panel-head">
+          <h1 id="dns-h">DNS lookup</h1>
+          <p>Enter a domain name to find the IP address it resolves to. Networking concept: Domain Name System (DNS).</p>
+        </header>
+        <form class="tool" id="dns-form" autocomplete="off">
+          <label for="dns-input">Domain name</label>
+          <div class="row">
+            <input id="dns-input" name="domain" type="text" placeholder="google.com" spellcheck="false" required>
+            <button class="go" type="submit">Look up</button>
+          </div>
+          <div class="chips" data-fill="dns-input">
+            <button type="button">google.com</button><button type="button">uet.edu.pk</button><button type="button">github.com</button>
+          </div>
+        </form>
+        <div class="result" id="dns-result" aria-live="polite"></div>
+      </section>
+
+      <!-- Module 2 -->
+      <section class="panel" id="ping" aria-labelledby="ping-h">
+        <header class="panel-head">
+          <h1 id="ping-h">Ping test</h1>
+          <p>Send {{ ping_count }} ping requests to a domain or IP address and check the response time. Networking concept: ICMP and network connectivity.</p>
+        </header>
+        <form class="tool" id="ping-form" autocomplete="off">
+          <label for="ping-input">Domain name or IP address</label>
+          <div class="row">
+            <input id="ping-input" name="host" type="text" placeholder="8.8.8.8" spellcheck="false" required>
+            <button class="go" type="submit">Run ping</button>
+          </div>
+          <div class="chips" data-fill="ping-input">
+            <button type="button">8.8.8.8</button><button type="button">1.1.1.1</button><button type="button">google.com</button>
+          </div>
+        </form>
+        <div class="result" id="ping-result" aria-live="polite"></div>
+      </section>
+
+      <!-- Module 3 -->
+      <section class="panel" id="subnet" aria-labelledby="subnet-h">
+        <header class="panel-head">
+          <h1 id="subnet-h">IP address and subnet calculator</h1>
+          <p>Enter an IPv4 address and a prefix to get its network address, subnet mask, broadcast address and usable hosts. Networking concept: IPv4 addressing and subnetting.</p>
+        </header>
+        <form class="tool" id="subnet-form" autocomplete="off">
+          <div class="row two">
+            <div>
+              <label for="subnet-ip">IPv4 address</label>
+              <input id="subnet-ip" name="ip" type="text" placeholder="192.168.1.10" spellcheck="false" required>
+            </div>
+            <div class="narrow">
+              <label for="subnet-prefix">Prefix</label>
+              <input id="subnet-prefix" name="prefix" type="text" placeholder="24" spellcheck="false" required>
+            </div>
+            <button class="go" type="submit">Calculate</button>
+          </div>
+          <div class="chips" data-subnet>
+            <button type="button" data-ip="192.168.1.10" data-prefix="24">192.168.1.10 /24</button>
+            <button type="button" data-ip="10.0.5.77" data-prefix="20">10.0.5.77 /20</button>
+            <button type="button" data-ip="172.16.40.9" data-prefix="26">172.16.40.9 /26</button>
+          </div>
+        </form>
+        <div class="result" id="subnet-result" aria-live="polite"></div>
+      </section>
+
+      <!-- Module 4 -->
+      <section class="panel" id="help" aria-labelledby="help-h">
+        <header class="panel-head">
+          <h1 id="help-h">Troubleshooting suggestions</h1>
+          <p>When a diagnostic fails, NetXpert matches the result against the rules below and shows simple guidance. The rules are fixed and only use what the diagnostics report.</p>
+        </header>
+
+        <div class="block">
+          <h2>Latest suggestion</h2>
+          <div id="latest-guidance" class="empty">Nothing to fix yet. Run a diagnostic and any problem will show up here.</div>
+        </div>
+
+        <div class="block">
+          <h2>Rules</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Diagnostic result</th><th>Suggested guidance</th></tr></thead>
+              <tbody>
+              {% for rid, result, text in rules %}
+                <tr><td>{{ result }}</td><td>{{ text }}</td></tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head">
+            <h2>Session history</h2>
+            <button class="ghost" id="clear-history" type="button">Clear history</button>
+          </div>
+          <ol class="history" id="history"></ol>
+          <div class="empty" id="history-empty">No diagnostics run in this session.</div>
+        </div>
+      </section>
+
+      <p class="scope">NetXpert helps with basic diagnosis. It does not replace professional network administration or advanced troubleshooting tools.</p>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
